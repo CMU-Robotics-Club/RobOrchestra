@@ -814,8 +814,8 @@ void playRhythm(ArrayList<ArrayList<Integer>> rhythmPattern, float measuresPerRh
     if (rhythmPattern.get(i).size() > 0) { //So we stop each note when the next note starts
       for (Integer ppitch : played) {
         if (ppitch > 0) {
-          for (int i = 0; i < myBus.length; i++){
-            myBus[i].sendNoteOff(new Note(0, ppitch.intValue(), 25));
+          for (int ii = 0; ii < myBus.length; ii++){
+            myBus[ii].sendNoteOff(new Note(0, ppitch.intValue(), 25));
           }
         }
       }
@@ -823,8 +823,9 @@ void playRhythm(ArrayList<ArrayList<Integer>> rhythmPattern, float measuresPerRh
       played = rhythmPattern.get(i); //Which we know is non-zero because of outer if statement
       for (Integer ppitch : rhythmPattern.get(i)) {
         if (ppitch > 0) {
-          myBus.sendNoteOn(new Note(0, ppitch.intValue(), 25));
-          compBus.sendNoteOn(new Note(0, ppitch.intValue(), 25));
+          for (int ii = 0; ii < myBus.length; ii++){
+            myBus[ii].sendNoteOn(new Note(0, ppitch.intValue(), 25));
+          }
         }
       }
     }
